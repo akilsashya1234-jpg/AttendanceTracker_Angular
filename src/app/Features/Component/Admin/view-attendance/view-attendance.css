@@ -1,0 +1,22 @@
+.table-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.table-card h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.no-data {
+  text-align: center;
+  color: #64748b;
+  font-weight: 600;
+}

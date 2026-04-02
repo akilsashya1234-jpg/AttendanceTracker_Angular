@@ -1,0 +1,38 @@
+.users-container {
+  padding: 0;
+}
+
+.users-container h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.users-table {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.loading,
+.no-data {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.modal-box.large {
+  width: min(980px, 100%);
+}
+
+.modal-box h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}

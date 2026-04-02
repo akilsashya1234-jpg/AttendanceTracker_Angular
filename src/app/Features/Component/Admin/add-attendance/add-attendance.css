@@ -1,0 +1,18 @@
+.attendance-page {
+  min-height: 100%;
+}
+
+.form-card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 30px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.form-card h2 {
+  margin-bottom: 24px;
+  font-size: 30px;
+}

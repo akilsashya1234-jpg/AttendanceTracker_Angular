@@ -1,0 +1,344 @@
+<!-- <div class="attendance-page">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Attendance' : 'Add Attendance' }}</h2>
+
+    <form [formGroup]="attendanceForm" (ngSubmit)="saveAttendance()">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>User ID</label>
+          <input type="number" formControlName="userId" placeholder="Enter User ID" />
+          <small *ngIf="attendanceForm.get('userId')?.touched && attendanceForm.get('userId')?.invalid">
+            User ID is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Recorded By</label>
+          <input type="number" formControlName="recordedBy" readonly />
+        </div> -->
+
+        <!-- <div class="form-group">
+          <label>Recorded By</label>
+           <input type="number" formControlName="recordedBy" placeholder="Enter Recorded By User ID" />
+            <small *ngIf="attendanceForm.get('recordedBy')?.touched && attendanceForm.get('recordedBy')?.invalid">
+            Recorded By is required
+            </small>
+        </div> -->
+
+        <!-- <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date" />
+          <small *ngIf="attendanceForm.get('date')?.touched && attendanceForm.get('date')?.invalid">
+            Date is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select formControlName="status">
+            <option value="">-- Select Status --</option>
+            <option *ngFor="let item of statusList" [value]="item">{{ item }}</option>
+          </select>
+          <small *ngIf="attendanceForm.get('status')?.touched && attendanceForm.get('status')?.invalid">
+            Status is required
+          </small>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Course</label>
+          <input type="text" formControlName="course" placeholder="Enter Course Name" />
+          <small *ngIf="attendanceForm.get('course')?.touched && attendanceForm.get('course')?.invalid">
+            Course is required
+          </small>
+        </div>
+
+      </div>
+
+      <div class="btn-group">
+        <button type="submit">
+          {{ isEditMode ? 'Update Attendance' : 'Save Attendance' }}
+        </button>
+
+        <button type="button" class="reset-btn" (click)="resetForm()">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+</div> -->
+
+<!-- <div class="attendance-page">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Attendance' : 'Add Attendance' }}</h2>
+
+    <form [formGroup]="attendanceForm" (ngSubmit)="saveAttendance()">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>User ID</label>
+          <input type="number" formControlName="userId" placeholder="Enter User ID" />
+          <small *ngIf="attendanceForm.get('userId')?.touched && attendanceForm.get('userId')?.invalid">
+            User ID is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Recorded By</label>
+          <input type="number" formControlName="recordedBy" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date" />
+          <small *ngIf="attendanceForm.get('date')?.touched && attendanceForm.get('date')?.invalid">
+            Date is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select formControlName="status">
+            <option value="">-- Select Status --</option>
+            <option *ngFor="let item of statusList" [value]="item">{{ item }}</option>
+          </select>
+          <small *ngIf="attendanceForm.get('status')?.touched && attendanceForm.get('status')?.invalid">
+            Status is required
+          </small>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Course</label>
+          <input type="text" formControlName="course" placeholder="Enter Course Name" />
+          <small *ngIf="attendanceForm.get('course')?.touched && attendanceForm.get('course')?.invalid">
+            Course is required
+          </small>
+        </div>
+
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="save-btn">
+          {{ isEditMode ? 'Update Attendance' : 'Save Attendance' }}
+        </button>
+
+        <button type="button" class="reset-btn" (click)="resetForm()">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+</div>-->
+
+<!-- <div class="attendance-page">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Attendance' : 'Add Attendance' }}</h2>
+
+    <form [formGroup]="attendanceForm" (ngSubmit)="saveAttendance()">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>User ID</label>
+          <input
+            type="number"
+            formControlName="userId"
+            placeholder="Enter User ID"
+            [readonly]="role === 'student'"
+          />
+          <small *ngIf="attendanceForm.get('userId')?.touched && attendanceForm.get('userId')?.invalid">
+            User ID is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Recorded By User ID</label>
+          <input type="number" formControlName="recordedByUserId" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Recorded By Role ID</label>
+          <input type="number" formControlName="recordedByRoleId" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Marked By User Name</label>
+          <input type="text" formControlName="recordedByUserName" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date" />
+          <small *ngIf="attendanceForm.get('date')?.touched && attendanceForm.get('date')?.invalid">
+            Date is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select formControlName="status">
+            <option value="">-- Select Status --</option>
+            <option *ngFor="let item of statusList" [value]="item">{{ item }}</option>
+          </select>
+          <small *ngIf="attendanceForm.get('status')?.touched && attendanceForm.get('status')?.invalid">
+            Status is required
+          </small>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Course</label>
+          <input type="text" formControlName="course" placeholder="Enter Course Name" />
+          <small *ngIf="attendanceForm.get('course')?.touched && attendanceForm.get('course')?.invalid">
+            Course is required
+          </small>
+        </div>
+
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="save-btn">
+          {{ isEditMode ? 'Update Attendance' : 'Save Attendance' }}
+        </button>
+
+        <button type="button" class="reset-btn" (click)="resetForm()">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+</div>-->
+
+
+<!-- <div class="attendance-page">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Attendance' : 'Add Attendance' }}</h2>
+
+    <form [formGroup]="attendanceForm" (ngSubmit)="saveAttendance()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>User ID</label>
+          <input
+            type="number"
+            formControlName="userId"
+            placeholder="Enter User ID"
+            [readonly]="role === 'student'"
+          />
+          <small *ngIf="attendanceForm.get('userId')?.touched && attendanceForm.get('userId')?.invalid">
+            User ID is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Recorded By</label>
+          <input type="number" formControlName="recordedBy" readonly />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date" />
+          <small *ngIf="attendanceForm.get('date')?.touched && attendanceForm.get('date')?.invalid">
+            Date is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select formControlName="status">
+            <option value="">-- Select Status --</option>
+            <option *ngFor="let item of statusList" [value]="item">{{ item }}</option>
+          </select>
+          <small *ngIf="attendanceForm.get('status')?.touched && attendanceForm.get('status')?.invalid">
+            Status is required
+          </small>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Course</label>
+          <input type="text" formControlName="course" placeholder="Enter Course Name" />
+          <small *ngIf="attendanceForm.get('course')?.touched && attendanceForm.get('course')?.invalid">
+            Course is required
+          </small>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="save-btn">
+          {{ isEditMode ? 'Update Attendance' : 'Save Attendance' }}
+        </button>
+
+        <button type="button" class="reset-btn" (click)="resetForm()">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+</div> -->
+
+
+<div class="attendance-page">
+  <div class="form-card">
+    <h2>{{ isEditMode ? 'Edit Attendance' : 'Add Attendance' }}</h2>
+
+    <form [formGroup]="attendanceForm" (ngSubmit)="saveAttendance()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>User ID</label>
+          <input
+            type="number"
+            formControlName="userId"
+            placeholder="Enter User ID"
+            [readonly]="role === 'student'"
+          />
+          <small *ngIf="attendanceForm.get('userId')?.touched && attendanceForm.get('userId')?.invalid">
+            User ID is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Recorded By</label>
+          <input
+            type="number"
+            formControlName="recordedBy"
+            readonly
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" formControlName="date" />
+          <small *ngIf="attendanceForm.get('date')?.touched && attendanceForm.get('date')?.invalid">
+            Date is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select formControlName="status">
+            <option value="">-- Select Status --</option>
+            <option *ngFor="let item of statusList" [value]="item">{{ item }}</option>
+          </select>
+          <small *ngIf="attendanceForm.get('status')?.touched && attendanceForm.get('status')?.invalid">
+            Status is required
+          </small>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Course</label>
+          <input type="text" formControlName="course" placeholder="Enter Course Name" />
+          <small *ngIf="attendanceForm.get('course')?.touched && attendanceForm.get('course')?.invalid">
+            Course is required
+          </small>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="save-btn">
+          {{ isEditMode ? 'Update Attendance' : 'Save Attendance' }}
+        </button>
+
+        <button type="button" class="reset-btn" (click)="resetForm()">
+          Reset
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

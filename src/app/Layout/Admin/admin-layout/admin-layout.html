@@ -1,0 +1,140 @@
+<!-- <div class="admin-container">
+  <aside class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+
+    <nav class="menu">
+      <a routerLink="register" routerLinkActive="active">Add Role</a>
+      <a routerLink="new-user" routerLinkActive="active">New User</a>
+      <a routerLink="add-attendance" routerLinkActive="active">Add Attendance</a>
+      <a routerLink="view-attendance" routerLinkActive="active">View Attendance</a>
+      <a routerLink="view-users" routerLinkActive="active">View Users</a>
+      <a (click)="logout()">Logout</a>    
+    </nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div> -->
+
+<div class="admin-container">
+  <aside class="sidebar">
+<h2 class="logo">{{ panelTitle }}</h2>
+
+    <div class="admin-profile-box" (click)="openProfilePopup()">
+      <h3>{{ userName }}</h3>
+      <p>{{ role }}</p>
+      <small>Click to view profile</small>
+    </div>
+
+    <nav class="menu">
+  <a *ngIf="auth.isAdmin()" routerLink="register" routerLinkActive="active">Add Role</a>
+
+  <a *ngIf="auth.isAdmin() || auth.isStaff()" routerLink="new-user" routerLinkActive="active">
+    New User
+  </a>
+
+  <a *ngIf="auth.isAdmin() || auth.isStaff() || auth.isStudent()" routerLink="add-attendance">
+  Add Attendance
+</a>
+
+  <a routerLink="view-attendance" routerLinkActive="active">View Attendance</a>
+  <a routerLink="view-users" routerLinkActive="active">View Users</a>
+  <a (click)="logout()">Logout</a>
+</nav>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<!-- PROFILE POPUP -->
+<!-- CREATIVE PROFILE POPUP -->
+<div class="modal-overlay" *ngIf="showProfilePopup">
+  <div class="profile-modal creative-popup">
+
+    <!-- decorative circles -->
+    <div class="popup-shape shape-1"></div>
+    <div class="popup-shape shape-2"></div>
+
+    <!-- header -->
+    <div class="popup-header">
+      <div class="profile-top">
+        <div class="avatar-circle">
+          {{ userDetails?.userName?.charAt(0) || 'A' }}
+        </div>
+
+        <div class="profile-intro">
+          <h2>{{ userDetails?.fullname || userDetails?.userName }}</h2>
+          <p>{{ userDetails?.email }}</p>
+          <span class="role-badge">
+            {{ userDetails?.roleId == 1 ? 'Administrator' : 'User' }}
+          </span>
+        </div>
+      </div>
+
+      <button class="close-btn creative-close" (click)="closeProfilePopup()">×</button>
+    </div>
+
+    <!-- loading -->
+    <div class="popup-loading" *ngIf="isLoadingProfile">
+      <div class="loader-ring"></div>
+      <p>Loading profile details...</p>
+    </div>
+
+    <!-- body -->
+    <div class="popup-body" *ngIf="!isLoadingProfile && userDetails">
+      <div class="profile-grid">
+
+        <div class="info-box">
+          <span>User ID</span>
+          <strong>{{ userDetails.id }}</strong>
+        </div>
+
+        <div class="info-box">
+          <span>User Name</span>
+          <strong>{{ userDetails.userName }}</strong>
+        </div>
+
+        <div class="info-box">
+          <span>Role ID</span>
+          <strong>{{ userDetails.roleId }}</strong>
+        </div>
+
+        <div class="info-box">
+          <span>Gender</span>
+          <strong>{{ userDetails.gender }}</strong>
+        </div>
+
+        <div class="info-box">
+          <span>Phone</span>
+          <strong>{{ userDetails.phone }}</strong>
+        </div>
+
+        <div class="info-box">
+          <span>Department</span>
+          <strong>{{ userDetails.department }}</strong>
+        </div>
+
+        <div class="info-box full-width">
+          <span>Address</span>
+          <strong>{{ userDetails.address }}</strong>
+        </div>
+
+        <div class="info-box">
+          <span>Year</span>
+          <strong>{{ userDetails.year }}</strong>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- footer -->
+    <div class="popup-footer" *ngIf="!isLoadingProfile">
+      <button class="action-btn secondary-btn" (click)="closeProfilePopup()">Close</button>
+      <button class="action-btn primary-btn">Profile Active</button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="table-card">
+  <h2>Attendance List</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+  <tr>
+    <th>Attendance ID</th>
+    <th>Attendance For User ID</th>
+    <th>Attendance For User Name</th>
+    <th>Recorded By User ID</th>
+    <th>Recorded By Role ID</th>
+    <th>Recorded By User Name</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Course</th>
+    <th>Action</th>
+  </tr>
+</thead>
+
+      <tbody>
+        <tr *ngFor="let item of attendanceList">
+          <td>{{ item.attendanceId }}</td>
+          <td>{{ item.userId }}</td>
+          <td>{{ item.userName }}</td>
+          <td>{{ item.recordedBy }}</td>
+          <td>{{ item.recordedByUserName }}</td>
+          <td>{{ item.date | date:'yyyy-MM-dd' }}</td>
+          <td>{{ item.status }}</td>
+          <td>{{ item.course }}</td>
+          <td>
+            <button *ngIf="roleId === 1 || roleId === 2 || role === 'admin' || role === 'staff'"
+              (click)="editAttendance(item.attendanceId)">
+                Edit
+            </button>
+
+            <button *ngIf="roleId === 1 || role === 'admin'"
+              (click)="deleteAttendance(item.attendanceId)">
+                Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="attendanceList.length === 0">
+          <td colspan="9" class="no-data">No attendance records found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
